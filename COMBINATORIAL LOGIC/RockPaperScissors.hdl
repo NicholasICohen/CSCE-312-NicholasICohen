@@ -1,0 +1,26 @@
+CHIP RockPaperScissors {
+    IN A[2], B[2];
+    OUT out[2];
+
+    PARTS:
+    Not(in = A[0], out = nA0);
+    Not(in = A[1], out = nA1);
+    Not(in = B[0], out = nB0);
+    Not(in = B[1], out = nB1);
+
+    Xor(a = A[1], b = B[0], out = A1xB0);
+    And(a = nA0, b = nB1, out = nA0nB1);
+    And(a = A1xB0, b = nA0nB1, out = Ax1);
+
+    Xor(a = A[0], b = B[1], out = A0xB1);
+    And(a = nA1, b = nB0, out = nA1nB0);
+    And(a = A0xB1, b = nA1nB0, out = Ax0);
+
+    And(a = A[0], b = B[1], out = A0B1);
+    And(a = A0B1, b = nA1nB0, out = aa1);
+    Or(a = Ax1, b = aa1, out = out[1]);
+
+    And(a = A[1], b = B[0], out = A1B0);
+    And(a = A1B0, b = nA0nB1, out = aa0);
+    Or(a = Ax0, b = aa0, out = out[0]);
+}

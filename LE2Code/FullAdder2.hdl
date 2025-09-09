@@ -1,0 +1,11 @@
+CHIP Fulladder2 {
+
+    IN a, b, ci;
+    OUT sum, co;
+    PARTS:
+    Xor3(a = a, b = b, c = ci, out = sum);
+    And(a = a, b = b, out = ab);
+    And(a = a, b = ci, out = ac);
+    And(a = b, b = ci, out = bc);
+    Or3(a = ab, b = ac, c = bc, out = co);
+}

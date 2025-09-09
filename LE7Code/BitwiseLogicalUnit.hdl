@@ -1,0 +1,73 @@
+CHIP BitwiseLogicalUnit {
+
+    IN a[16], b[16], opmode;
+    OUT out[16];
+    PARTS:
+    Nand(a=a[0], b=b[0], out=anb0);
+    Nand(a=a[1], b=b[1], out=anb1);
+    Nand(a=a[2], b=b[2], out=anb2);
+    Nand(a=a[3], b=b[3], out=anb3);
+    Nand(a=a[4], b=b[4], out=anb4);
+    Nand(a=a[5], b=b[5], out=anb5);
+    Nand(a=a[6], b=b[6], out=anb6);
+    Nand(a=a[7], b=b[7], out=anb7);
+    Nand(a=a[8], b=b[8], out=anb8);
+    Nand(a=a[9], b=b[9], out=anb9);
+    Nand(a=a[10], b=b[10], out=anb10);
+    Nand(a=a[11], b=b[11], out=anb11);
+    Nand(a=a[12], b=b[12], out=anb12);
+    Nand(a=a[13], b=b[13], out=anb13);
+    Nand(a=a[14], b=b[14], out=anb14);
+    Nand(a=a[15], b=b[15], out=anb15);
+
+    Or(a=a[0], b=b[0], out=aob0);
+    Or(a=a[1], b=b[1], out=aob1);
+    Or(a=a[2], b=b[2], out=aob2);
+    Or(a=a[3], b=b[3], out=aob3);
+    Or(a=a[4], b=b[4], out=aob4);
+    Or(a=a[5], b=b[5], out=aob5);
+    Or(a=a[6], b=b[6], out=aob6);
+    Or(a=a[7], b=b[7], out=aob7);
+    Or(a=a[8], b=b[8], out=aob8);
+    Or(a=a[9], b=b[9], out=aob9);
+    Or(a=a[10], b=b[10], out=aob10);
+    Or(a=a[11], b=b[11], out=aob11);
+    Or(a=a[12], b=b[12], out=aob12);
+    Or(a=a[13], b=b[13], out=aob13);
+    Or(a=a[14], b=b[14], out=aob14);
+    Or(a=a[15], b=b[15], out=aob15);
+
+    Not(in=aob0,out=anob0);
+    Not(in=aob1,out=anob1);
+    Not(in=aob2,out=anob2);
+    Not(in=aob3,out=anob3);
+    Not(in=aob4,out=anob4);
+    Not(in=aob5,out=anob5);
+    Not(in=aob6,out=anob6);
+    Not(in=aob7,out=anob7);
+    Not(in=aob8,out=anob8);
+    Not(in=aob9,out=anob9);
+    Not(in=aob10,out=anob10);
+    Not(in=aob11,out=anob11);
+    Not(in=aob12,out=anob12);
+    Not(in=aob13,out=anob13);
+    Not(in=aob14,out=anob14);
+    Not(in=aob15,out=anob15);
+    
+    Mux(a=anb0, b=anob0, sel=opmode, out=out[0]);
+    Mux(a=anb1, b=anob1, sel=opmode, out=out[1]);
+    Mux(a=anb2, b=anob2, sel=opmode, out=out[2]);
+    Mux(a=anb3, b=anob3, sel=opmode, out=out[3]);
+    Mux(a=anb4, b=anob4, sel=opmode, out=out[4]);
+    Mux(a=anb5, b=anob5, sel=opmode, out=out[5]);
+    Mux(a=anb6, b=anob6, sel=opmode, out=out[6]);
+    Mux(a=anb7, b=anob7, sel=opmode, out=out[7]);
+    Mux(a=anb8, b=anob8, sel=opmode, out=out[8]);
+    Mux(a=anb9, b=anob9, sel=opmode, out=out[9]);
+    Mux(a=anb10, b=anob10, sel=opmode, out=out[10]);
+    Mux(a=anb11, b=anob11, sel=opmode, out=out[11]);
+    Mux(a=anb12, b=anob12, sel=opmode, out=out[12]);
+    Mux(a=anb13, b=anob13, sel=opmode, out=out[13]);
+    Mux(a=anb14, b=anob14, sel=opmode, out=out[14]);
+    Mux(a=anb15, b=anob15, sel=opmode, out=out[15]);
+}

@@ -1,0 +1,55 @@
+CHIP TwoComp {
+
+    IN in[16];
+    OUT out[16], overflow;
+    PARTS:
+    Not(in=in[0], out=nIn0);
+    Not(in=in[1], out=nIn1);
+    Not(in=in[2], out=nIn2);
+    Not(in=in[3], out=nIn3);
+    Not(in=in[4], out=nIn4);
+    Not(in=in[5], out=nIn5);
+    Not(in=in[6], out=nIn6);
+    Not(in=in[7], out=nIn7);
+    Not(in=in[8], out=nIn8);
+    Not(in=in[9], out=nIn9);
+    Not(in=in[10], out=nIn10);
+    Not(in=in[11], out=nIn11);
+    Not(in=in[12], out=nIn12);
+    Not(in=in[13], out=nIn13);
+    Not(in=in[14], out=nIn14);
+    Not(in=in[15], out=nIn15);
+
+    Xor(a=true,b=nIn0,out=out[0]);
+    And(a=true,b=nIn0,out=of0);
+    Xor(a=of0,b=nIn1,out=out[1]);
+    And(a=of0,b=nIn1,out=of1);
+    Xor(a=of1,b=nIn2,out=out[2]);
+    And(a=of1,b=nIn2,out=of2);
+    Xor(a=of2,b=nIn3,out=out[3]);
+    And(a=of2,b=nIn3,out=of3);
+    Xor(a=of3,b=nIn4,out=out[4]);
+    And(a=of3,b=nIn4,out=of4);
+    Xor(a=of4,b=nIn5,out=out[5]);
+    And(a=of4,b=nIn5,out=of5);
+    Xor(a=of5,b=nIn6,out=out[6]);
+    And(a=of5,b=nIn6,out=of6);
+    Xor(a=of6,b=nIn7,out=out[7]);
+    And(a=of6,b=nIn7,out=of7);
+    Xor(a=of7,b=nIn8,out=out[8]);
+    And(a=of7,b=nIn8,out=of8);
+    Xor(a=of8,b=nIn9,out=out[9]);
+    And(a=of8,b=nIn9,out=of9);
+    Xor(a=of9,b=nIn10,out=out[10]);
+    And(a=of9,b=nIn10,out=of10);
+    Xor(a=of10,b=nIn11,out=out[11]);
+    And(a=of10,b=nIn11,out=of11);
+    Xor(a=of11,b=nIn12,out=out[12]);
+    And(a=of11,b=nIn12,out=of12);
+    Xor(a=of12,b=nIn13,out=out[13]);
+    And(a=of12,b=nIn13,out=of13);
+    Xor(a=of13,b=nIn14,out=out[14]);
+    And(a=of13,b=nIn14,out=of14);
+    Xor(a=of14,b=nIn15,out=out[15]);
+    And(a=of14,b=nIn15,out=overflow);
+}

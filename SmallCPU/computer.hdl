@@ -1,0 +1,12 @@
+CHIP computer {
+
+    IN reset;
+    //OUT out;
+    PARTS:
+    //program ROM
+    ROM32K(address=pc, out=instruction);
+    //CPU
+    CPU(inM = inM,instruction = instruction, reset = reset, outM = outM, writeM = writeM, addressM = addressM, pc[0..14] = pc);
+    //RAM
+    Memory(in = outM, load = writeM, address = addressM, out = inM);
+}

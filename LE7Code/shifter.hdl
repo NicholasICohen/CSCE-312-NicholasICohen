@@ -1,0 +1,39 @@
+CHIP shifter {
+    //pad zero
+    IN in[16], dir;
+    OUT out[16];
+    PARTS:
+    DMux(in=in[0], sel=dir, a=oa1, b=obn);
+    DMux(in=in[1], sel=dir, a=oa2, b=ob0);
+    DMux(in=in[2], sel=dir, a=oa3, b=ob1);
+    DMux(in=in[3], sel=dir, a=oa4, b=ob2);
+    DMux(in=in[4], sel=dir, a=oa5, b=ob3);
+    DMux(in=in[5], sel=dir, a=oa6, b=ob4);
+    DMux(in=in[6], sel=dir, a=oa7, b=ob5);
+    DMux(in=in[7], sel=dir, a=oa8, b=ob6);
+    DMux(in=in[8], sel=dir, a=oa9, b=ob7);
+    DMux(in=in[9], sel=dir, a=oa10, b=ob8);
+    DMux(in=in[10], sel=dir, a=oa11, b=ob9);
+    DMux(in=in[11], sel=dir, a=oa12, b=ob10);
+    DMux(in=in[12], sel=dir, a=oa13, b=ob11);
+    DMux(in=in[13], sel=dir, a=oa14, b=ob12);
+    DMux(in=in[14], sel=dir, a=oa15, b=ob13);
+    DMux(in=in[15], sel=dir, a=oan, b=ob14);
+    //DMux(in=in, sel=selctor, a=a, b=b);
+    Or(a=false,b=ob0,out=out[0]);
+    Or(a=oa1,b=ob1,out=out[1]);
+    Or(a=oa2,b=ob2,out=out[2]);
+    Or(a=oa3,b=ob3,out=out[3]);
+    Or(a=oa4,b=ob4,out=out[4]);
+    Or(a=oa5,b=ob5,out=out[5]);
+    Or(a=oa6,b=ob6,out=out[6]);
+    Or(a=oa7,b=ob7,out=out[7]);
+    Or(a=oa8,b=ob8,out=out[8]);
+    Or(a=oa9,b=ob9,out=out[9]);
+    Or(a=oa10,b=ob10,out=out[10]);
+    Or(a=oa11,b=ob11,out=out[11]);
+    Or(a=oa12,b=ob12,out=out[12]);
+    Or(a=oa13,b=ob13,out=out[13]);
+    Or(a=oa14,b=ob14,out=out[14]);
+    Or(a=oa15,b=false,out=out[15]);
+}

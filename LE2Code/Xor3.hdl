@@ -1,0 +1,8 @@
+CHIP Xor3 {
+
+    IN a,b,c;
+    OUT out;
+    PARTS:
+    Xor2(a = a , b = b, out = axb);
+    Xor2(a = c, b = axb, out = out);
+}

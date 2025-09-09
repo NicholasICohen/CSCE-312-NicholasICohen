@@ -1,0 +1,7 @@
+CHIP CPU {
+
+    IN inM[16],instruction[16],reset;
+    OUT writeM, outM[16], addressM[16], pc[16];
+    PARTS:
+    // Code here
+}

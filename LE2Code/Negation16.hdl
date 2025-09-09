@@ -1,0 +1,33 @@
+//Name:
+//UIN:
+
+/**
+ * Negate a 16-bit number in 2's complement format.
+ * 2’s complement of the input 
+ * carry out is intentionally ignored.
+ * Input in is in 2s complement format
+ */
+
+CHIP Negation16 {
+    IN in[16];
+    OUT out[16];
+
+    PARTS:
+    Xor2(a = in[0], b = true, out = o0);
+    Xor2(a = in[1], b = true, out = o1);
+    Xor2(a = in[2], b = true, out = o2);
+    Xor2(a = in[3], b = true, out = o3);
+    Xor2(a = in[4], b = true, out = o4);
+    Xor2(a = in[5], b = true, out = o5);
+    Xor2(a = in[6], b = true, out = o6);
+    Xor2(a = in[7], b = true, out = o7);
+    Xor2(a = in[8], b = true, out = o8);
+    Xor2(a = in[9], b = true, out = o9);
+    Xor2(a = in[10], b = true, out = o10);
+    Xor2(a = in[11], b = true, out = o11);
+    Xor2(a = in[12], b = true, out = o12);
+    Xor2(a = in[13], b = true, out = o13);
+    Xor2(a = in[14], b = true, out = o14);
+    Xor2(a = in[15], b = true, out = o15);
+    Inc16(in[0] = o0, in[1] = o1, in[2] = o2, in[3] = o3, in[4] = o4, in[5] = o5, in[6] = o6, in[7] = o7, in[8] = o8, in[9] = o9, in[10] = o10, in[11] = o11, in[12] = o12, in[13] = o13, in[14] = o14, in[15] = o15, out = out);
+}

@@ -1,0 +1,19 @@
+//NAME AND UIN
+
+/** 
+ * Multiplexor:
+ * out = a if sel == 0
+ *       b otherwise
+ */
+
+CHIP Mux {
+    IN a, b, sel;
+    OUT out;
+
+    PARTS:
+    Not(in = sel, out = nsel);
+
+    And(a = a, b = nsel, out = outa);
+    And(a = b, b = sel, out = outb);
+    Or(a = outa, b = outb, out = out);
+}

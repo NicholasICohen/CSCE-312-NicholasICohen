@@ -1,0 +1,9 @@
+CHIP Door{
+    IN S,K,C;
+    OUT O;
+
+    PARTS:
+    Not(in=C,out=cNot);
+    And(a=S,b=cNot,out=sCAnd);
+    Or(a=sCAnd,b=K,out=O);
+}

@@ -1,0 +1,23 @@
+CHIP Memory {
+
+    IN load, in[16], address[16];
+    OUT out[16];
+    PARTS:
+    Not(in = address[14], out = n14);
+    Not(in = address[15], out = n15);
+    Not(in = address[13], out = n13);
+    And(a=n14,b=n15,out = n15n14);
+    And(a=n15n14,b=load,out=loadram);
+    //0x0000
+    RAM16K(in=in, load=loadram, address=address[0..13], out=outram);
+    //0x3FFF
+    And(a = n15, b = address[14], out = n1514);
+    And(a = n1514, b = n13, out = n345);
+    And(a = n345, b = load, out = loadscr);
+    //0x4000
+    Screen(in=in, load=loadscr, address=address[0..12], out=outscr);
+    //0x5FFF
+    //0x6000
+    Keyboard(out=outkbd);
+    Mux4Way16(a=outram, b=outram, c=outscr, d=outkbd, sel = address[13..14], out=out);
+}

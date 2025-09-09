@@ -1,0 +1,44 @@
+// Nicholas Cohen 434000093
+
+CHIP Queue {
+    IN REQ, CMPL;
+    OUT QREQ, STALL;
+
+    PARTS:
+    Not(in = A0, out = n0);
+    
+    And(a = A0, b = Q2, out = a2);
+    And(a = n0, b = Q1, out = b2);
+    Or(a = a2, b = b2, out = D2);
+
+    DFF(in = D2, out = Q2);
+
+    Not(in = A1, out = n1);// select signal for 1
+    Not(in = Q2, out = nQ2);
+    Or(a = n1, b = nQ2, out = S1);
+
+    Not(in = S1, out = nS1);//Mux inputs
+    And(a = S1, b = Q0, out = a1);
+    And(a = nS1, b = Q1, out = b1);
+    Or(a = a1, b = b1, out = D1);
+
+    DFF(in = D1, out=Q1);
+    
+    Not(in = stall, out = n2);
+    Not(in = Q1, out = nQ1);
+    Or(a = n2, b = nQ1, out = S0);
+
+    Not(in = S0, out = nS0);//Mux inputs
+    And(a = S0, b = REQ, out = a0);
+    And(a = nS0, b = Q0, out = b0);
+    Or(a = a0, b = b0, out = D0);
+
+    DFF(in = D0, out=Q0);
+
+    And(a = Q2, b = true, out = QREQ);
+    Not(in = CMPL, out = nCMPL);
+    And(a = nCMPL, b = Q2, out = A0);// generate stall signal and intermediates to stop individual DFF's from updating
+    And(a = A0, b = Q1, out = A1);
+    And(a = A1, b = Q0, out = stall);
+    Or(a = stall, b = false, out = STALL);
+}

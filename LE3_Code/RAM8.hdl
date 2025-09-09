@@ -1,0 +1,25 @@
+CHIP RAM8 {
+    IN in[8], addr[3], wr;
+    OUT out[8];
+
+    PARTS:
+    //Decode
+    DMux8Way(in=wr, sel=addr, a=aw, b=bw, c=cw, d=dw, e=ew, f=fw, g=gw, h=hw);
+    //DMux8Way8(in = in, sel = addr, a = a, b = b, c = c,)
+
+    //WriteEn
+    Register8Bit(in = in, load = aw, out = a);
+    Register8Bit(in = in, load = bw, out = b);
+    Register8Bit(in = in, load = cw, out = c);
+    Register8Bit(in = in, load = dw, out = d);
+    Register8Bit(in = in, load = ew, out = e);
+    Register8Bit(in = in, load = fw, out = f);
+    Register8Bit(in = in, load = gw, out = g);
+    Register8Bit(in = in, load = hw, out = h);
+
+    //Memory
+ 
+
+    // Output Mux, Use Decode without WriteEn
+    Mux8Way8(a = a, b = b, c = c, d = d, e = e, f = f, g = g, h = h, sel = addr, out = out);
+}

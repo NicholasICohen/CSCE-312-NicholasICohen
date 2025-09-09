@@ -1,0 +1,9 @@
+CHIP Alarm {
+    IN Key, Sitting, Buckle;
+    OUT out;
+
+    PARTS:
+    And(a=Key,b=Sitting,out=KSAnd);
+    Not(in=Buckle,out=BNot);
+    And(a=KSAnd,b=BNot,out=out);
+}

@@ -1,0 +1,21 @@
+//Name:
+//UIN:
+
+/**
+ * Adds two 4-bit values, plus a carry-in (c)
+ * The chip performs out=a+b+c
+ * All inputs are UNSIGNED 
+ * The carry output reflects the overflow of the Add4 chip
+ */
+
+
+CHIP Add4 {
+    IN a[4], b[4], c;
+    OUT out[4],carry;
+
+    PARTS:
+    Fulladder2(a = a[0], b = b[0], ci = c, sum = out[0], co = c1);
+    Fulladder2(a = a[1], b = b[1], ci = c1, sum = out[1], co = c2);
+    Fulladder2(a = a[2], b = b[2], ci = c2, sum = out[2], co = c3);
+    Fulladder2(a = a[3], b = b[3], ci = c3, sum = out[3], co = carry);
+}
